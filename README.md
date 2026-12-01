@@ -112,6 +112,7 @@ Stats & Proficiency
 ## 📈 Recent Activity
 
 <!-- START_SECTION:activity -->
+- ⭐ Starred [`BigBodyCobain/Shadowbroker`](https://github.com/BigBodyCobain/Shadowbroker)
 - ⭐ Starred [`ripienaar/free-for-dev`](https://github.com/ripienaar/free-for-dev)
 - ⭐ Starred [`Shubhamsaboo/awesome-llm-apps`](https://github.com/Shubhamsaboo/awesome-llm-apps)
 - ⭐ Starred [`pierridotite/mobile-agent-testers`](https://github.com/pierridotite/mobile-agent-testers)
