@@ -112,6 +112,7 @@ Stats & Proficiency
 ## 📈 Recent Activity
 
 <!-- START_SECTION:activity -->
+- ⭐ Starred [`Robbyant/lingbot-map`](https://github.com/Robbyant/lingbot-map)
 - ⭐ Starred [`BigBodyCobain/Shadowbroker`](https://github.com/BigBodyCobain/Shadowbroker)
 - ⭐ Starred [`ripienaar/free-for-dev`](https://github.com/ripienaar/free-for-dev)
 - ⭐ Starred [`Shubhamsaboo/awesome-llm-apps`](https://github.com/Shubhamsaboo/awesome-llm-apps)
