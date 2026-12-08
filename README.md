@@ -112,9 +112,9 @@ Stats & Proficiency
 ## 📈 Recent Activity
 
 <!-- START_SECTION:activity -->
+- ⭐ Starred [`JenkinWoo/sheeridVerify`](https://github.com/JenkinWoo/sheeridVerify)
 - ⭐ Starred [`togg53192-cmd/jailbreaks`](https://github.com/togg53192-cmd/jailbreaks)
 - ⭐ Starred [`userisaziz/google-maps-leads-scraper`](https://github.com/userisaziz/google-maps-leads-scraper)
 - ⭐ Starred [`Robbyant/lingbot-map`](https://github.com/Robbyant/lingbot-map)
 - ⭐ Starred [`BigBodyCobain/Shadowbroker`](https://github.com/BigBodyCobain/Shadowbroker)
-- ⭐ Starred [`ripienaar/free-for-dev`](https://github.com/ripienaar/free-for-dev)
 <!-- END_SECTION:activity -->
