@@ -140,9 +140,9 @@ Stats & Proficiency
 
 ## 📈 Recent Activity
 <!-- START_SECTION:activity -->
+- ⭐ Starred [`KhairallahA/awesome-free-ai`](https://github.com/KhairallahA/awesome-free-ai)
+- ⭐ Starred [`google-gemini/gemini-skills`](https://github.com/google-gemini/gemini-skills)
+- ⭐ Starred [`BitterSecurity/Decepticon`](https://github.com/BitterSecurity/Decepticon)
 - ⭐ Starred [`lymvista/DeskDive`](https://github.com/lymvista/DeskDive)
 - ⭐ Starred [`51bodila/all-uncensored-ai`](https://github.com/51bodila/all-uncensored-ai)
-- ⭐ Starred [`JenkinWoo/sheeridVerify`](https://github.com/JenkinWoo/sheeridVerify)
-- ⭐ Starred [`togg53192-cmd/jailbreaks`](https://github.com/togg53192-cmd/jailbreaks)
-- ⭐ Starred [`userisaziz/google-maps-leads-scraper`](https://github.com/userisaziz/google-maps-leads-scraper)
 <!-- END_SECTION:activity -->
