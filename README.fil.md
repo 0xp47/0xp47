@@ -140,9 +140,6 @@ Stats & Proficiency
 
 ## 📈 Recent Activity
 <!-- START_SECTION:activity -->
+- ⭐ Starred [`mingzi206-gh/AetherHub`](https://github.com/mingzi206-gh/AetherHub)
 - 🚀 Opened Pull Request [#3]() in [`Christmas`](https://github.com/0xp47/Christmas): "**"
-- ⭐ Starred [`FareedKhan-dev/kimi-k3-in-c`](https://github.com/FareedKhan-dev/kimi-k3-in-c)
-- 🚀 Opened Pull Request [#1]() in [`Christmas`](https://github.com/0xp47/Christmas): "**"
-- ⭐ Starred [`TeamBitChord/BitChord`](https://github.com/TeamBitChord/BitChord)
-- ⭐ Starred [`KhairallahA/awesome-free-ai`](https://github.com/KhairallahA/awesome-free-ai)
 <!-- END_SECTION:activity -->
