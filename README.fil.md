@@ -140,6 +140,6 @@ Stats & Proficiency
 
 ## 📈 Recent Activity
 <!-- START_SECTION:activity -->
+- ⭐ Starred [`fursonek/smooth`](https://github.com/fursonek/smooth)
 - ⭐ Starred [`mingzi206-gh/AetherHub`](https://github.com/mingzi206-gh/AetherHub)
-- 🚀 Opened Pull Request [#3]() in [`Christmas`](https://github.com/0xp47/Christmas): "**"
 <!-- END_SECTION:activity -->
