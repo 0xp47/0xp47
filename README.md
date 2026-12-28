@@ -2,9 +2,6 @@
     <a href="https://www.facebook.com/0xp47">
     <img src="https://img.shields.io/badge/-0xp47-blue?style=flat&logo=facebook&logoColor=white&link=https://facebook.com/0xp47.dev" alt="Follow me on Facebook">
     </a>
-    <a href="https://user-badge.committers.top/philippines/0xp47">
-        <img src="https://user-badge.committers.top/philippines/0xp47.svg" alt="committers.top badge">
-    </a>
     <img align="right" src="https://komarev.com/ghpvc/?username=0xp47&label=Profile%20Views&color=565f89&style=flat" alt="Views">
 </div>
 
@@ -52,70 +49,3 @@ const developer = {
 
 export default developer;
 ```
-
-<!-- STATS:START -->
-
-```text
-0xp47 · Dev Metrics                                                        | Quick Insights
-From: 2020 - To: 2026                                                      | Top Lang : n/a ( 0.00%)
-46 repos (19 public, 27 private)   |   7 stars                             | Top Editor: n/a ( 0.00%)
-WakaTime (all time): n/a total · n/a daily avg                             | Peak Time: n/a ( 0.00%)
-                                                                           | Peak Day : n/a ( 0.00%)
-                                                                           | All-Time : n/a
-                                                                           | Activity : 0 chunks
-Stats & Proficiency
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
- Languages
- WakaTime data unavailable (set WAKATIME_API_KEY).                         | Pet is sleeping.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
- Projects
- WakaTime data unavailable (set WAKATIME_API_KEY).                         | Pet is sleeping.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
- I Code Most During
-
- Morning    (06-12)   ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                     | Feature flow window.
- Daytime    (12-18)   ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                     | Deep focus zone.
- Evening    (18-24)   ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                     | Review and polish.
- Night      (00-06)   ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                     | Debug and refine.
-
- I Am Most Productive On
-
- Monday     ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Learning day
- Tuesday    ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Planning day
- Wednesday  ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Momentum day
- Thursday   ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Shipping day
- Friday     ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Refactor day
- Saturday   ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Review day
- Sunday     ▱▱▱▱▱▱▱▱▱▱    0.00 %   |     n/a                               | Automation day
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
- Editors
- WakaTime data unavailable (set WAKATIME_API_KEY).                         | Pet is sleeping.
-
- Operating Systems
- WakaTime data unavailable (set WAKATIME_API_KEY).                         | Pet is sleeping.
-
- Machines & Devices
- WakaTime data unavailable (set WAKATIME_API_KEY).                         | Pet is sleeping.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- Languages/Time/Day/Editors/OS from WakaTime API · Repo stats from GitHub API · Updated: 2026-12-28 13:02:47 PHT
-```
-
-<!-- STATS:END -->
-
-## 📈 Recent Activity
-
-<!-- START_SECTION:activity -->
-
-- ⭐ Starred [`fursonek/smooth`](https://github.com/fursonek/smooth)
-- ⭐ Starred [`mingzi206-gh/AetherHub`](https://github.com/mingzi206-gh/AetherHub)
-
-<!-- END_SECTION:activity -->
