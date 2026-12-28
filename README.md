@@ -54,6 +54,7 @@ export default developer;
 ```
 
 <!-- STATS:START -->
+
 ```text
 0xp47 · Dev Metrics                                                        | Quick Insights
 From: 2020 - To: 2026                                                      | Top Lang : n/a ( 0.00%)
@@ -107,11 +108,14 @@ Stats & Proficiency
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  Languages/Time/Day/Editors/OS from WakaTime API · Repo stats from GitHub API · Updated: 2026-12-28 10:44:19 PHT
 ```
+
 <!-- STATS:END -->
 
 ## 📈 Recent Activity
 
 <!-- START_SECTION:activity -->
+
 - ⭐ Starred [`fursonek/smooth`](https://github.com/fursonek/smooth)
 - ⭐ Starred [`mingzi206-gh/AetherHub`](https://github.com/mingzi206-gh/AetherHub)
+
 <!-- END_SECTION:activity -->
