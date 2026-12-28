@@ -8,9 +8,6 @@
     <a href="https://www.facebook.com/0xp47">
     <img src="https://img.shields.io/badge/-0xp47-blue?style=flat&logo=facebook&logoColor=white&link=https://facebook.com/0xp47.dev" alt="Follow me on Facebook">
     </a>
-    <a href="https://user-badge.committers.top/philippines/0xp47">
-        <img src="https://user-badge.committers.top/philippines/0xp47.svg" alt="committers.top badge">
-    </a>
     <img align="right" src="https://komarev.com/ghpvc/?username=0xp47&label=Profile%20Views&color=565f89&style=flat" alt="Views">
 </div>
 

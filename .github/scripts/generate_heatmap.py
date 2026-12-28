@@ -2,37 +2,12 @@
 import os
 import sys
 import re
-import requests
 import json
-import base64
 
 SVG_PATH = "images/coding_stats.svg"
 
 
-def fetch_wakatime_stats(api_key):
-    url = "https://wakatime.com/api/v1/users/current/stats/last_7_days"
-    headers = {"Authorization": f"Basic {api_key}"}
-    try:
-        response = requests.get(url, headers=headers, timeout=15)
-        if response.status_code == 200:
-            return response.json().get("data", {})
-    except Exception:
-        pass
-    return None
-
-
-def generate_mock_data():
-    return {
-        "human_readable_total": "28 hrs 45 mins",
-        "human_readable_daily_average": "4 hrs 6 mins",
-        "languages": [
-            {"name": "Python", "percent": 42.5},
-            {"name": "JavaScript", "percent": 24.3},
-            {"name": "TypeScript", "percent": 18.2},
-            {"name": "HTML/CSS", "percent": 10.0},
-            {"name": "Markdown", "percent": 5.0},
-        ],
-    }
+from wakatime_client import get_stats
 
 
 def get_color(lang_name):
@@ -153,31 +128,8 @@ def build_svg_card(data):
 
 
 def main():
-    api_key_raw = os.environ.get("WAKATIME_API_KEY")
+    data = get_stats()
     os.makedirs(os.path.dirname(SVG_PATH), exist_ok=True)
-
-    if not api_key_raw:
-        print(
-            "Warning: WAKATIME_API_KEY not found. Generating SVG card with mock data..."
-        )
-        data = generate_mock_data()
-    else:
-        if not api_key_raw.startswith("waka_"):
-            try:
-                api_key = base64.b64encode(api_key_raw.encode()).decode()
-            except:
-                api_key = api_key_raw
-        else:
-            api_key = base64.b64encode(api_key_raw.encode()).decode()
-
-        print("Fetching WakaTime statistics for SVG...")
-        waka_data = fetch_wakatime_stats(api_key)
-        if waka_data:
-            data = waka_data
-        else:
-            print("Failed to fetch, falling back to mock data for SVG...")
-            data = generate_mock_data()
-
     svg_content = build_svg_card(data)
     with open(SVG_PATH, "w", encoding="utf-8") as f:
         f.write(svg_content)

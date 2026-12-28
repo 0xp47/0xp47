@@ -19,6 +19,8 @@ try:
 except ImportError:
     raise SystemExit("Missing dependency. Run: pip install requests")
 
+from wakatime_client import get_data, get_stats
+
 # ── Config ────────────────────────────────────────────────────────────────────
 GITHUB_USERNAME = "0xp47"
 README_PATH = "README.md"
@@ -114,8 +116,6 @@ GITHUB_TOKEN = (
     or os.environ.get("GH_TOKEN")
     or ""
 )
-WAKATIME_API_KEY = os.environ.get("WAKATIME_API_KEY") or ""
-WAKATIME_BASE_URL = "https://wakatime.com/api/v1/users/current"
 HEADERS = {
     "Accept": "application/vnd.github.v3+json",
     "X-GitHub-Api-Version": "2022-11-28",
@@ -301,104 +301,42 @@ def language_side_lines(seed: int, count: int) -> list:
     return lines[:count]
 
 
-def wakatime_get(resource: str, params: dict | None = None, retries: int = 3) -> any:
-    url = f"{WAKATIME_BASE_URL}/{resource}"
-    for attempt in range(retries):
-        try:
-            r = requests.get(
-                url, auth=(WAKATIME_API_KEY, ""), params=params, timeout=20
-            )
-            if r.status_code == 429:
-                wait = int(r.headers.get("Retry-After", 60))
-                print(f"  WakaTime rate limited. Waiting {wait}s...")
-                time.sleep(wait)
-                continue
-
-            r.raise_for_status()
-            payload = r.json() if r.content else {}
-            data = payload.get("data") if isinstance(payload, dict) else None
-            if data is None:
-                print(f"  Unexpected WakaTime payload for {resource}; skipping.")
-                return None
-            return data
-        except requests.RequestException as e:
-            if attempt == retries - 1:
-                print(f"  Failed to fetch WakaTime {resource}: {e}")
-                return None
-            time.sleep(2**attempt)
+def fetch_wakatime_stats(range_str: str = "all_time", retries: int = 3) -> dict:
+    return get_stats(range_str, retries=retries)
 
 
-def fetch_wakatime_stats(range_str: str = "all_time", retries: int = 3) -> any:
-    if not WAKATIME_API_KEY:
-        print("  WAKATIME_API_KEY not set; skipping WakaTime data.")
-        return None
-
-    last_data = None
-    for attempt in range(retries):
-        data = wakatime_get(f"stats/{range_str}", retries=retries)
-        if isinstance(data, dict):
-            last_data = data
-            if data.get("is_up_to_date") is False:
-                print(
-                    f"  WakaTime stats ({range_str}) are not up to date (attempt {attempt + 1}/{retries}). Waiting 5s..."
-                )
-                time.sleep(5)
-                continue
-            return data
-        break
-
-    if last_data is not None:
-        print(
-            f"  WakaTime stats ({range_str}) did not finish updating, using last fetched stats."
-        )
-        return last_data
-
-    print(
-        f"  Unexpected WakaTime stats shape for ({range_str}); continuing without stats."
-    )
-    return None
-
-
-def fetch_wakatime_all_time(retries: int = 3) -> any:
-    if not WAKATIME_API_KEY:
-        return None
-    data = wakatime_get("all_time_since_today", retries=retries)
-    if isinstance(data, dict):
-        return data
-    return None
+def fetch_wakatime_all_time(retries: int = 3) -> dict:
+    data = get_data("all_time_since_today", retries=retries)
+    if not isinstance(data, dict) or not isinstance(data.get("text"), str):
+        raise RuntimeError("WakaTime all_time_since_today: incomplete statistics.")
+    return data
 
 
 def fetch_wakatime_summaries(days: int = 365, retries: int = 3) -> list:
-    if days > 365:
-        days = 365
-    if not WAKATIME_API_KEY:
-        return []
+    days = min(days, 365)
     today_local = datetime.now(LOCAL_TZ).date()
     start_date = (today_local - timedelta(days=days - 1)).isoformat()
     end_date = today_local.isoformat()
-    data = wakatime_get(
+    data = get_data(
         "summaries", params={"start": start_date, "end": end_date}, retries=retries
     )
-    if isinstance(data, list):
-        return data
-    return []
+    if not isinstance(data, list):
+        raise RuntimeError("WakaTime summaries: invalid data.")
+    return data
 
 
 def fetch_wakatime_durations(days: int = 7, retries: int = 3) -> list:
-    if days > 14:
-        days = 14
-    if not WAKATIME_API_KEY:
-        return []
-
+    days = min(days, 14)
     durations = []
     today_local = datetime.now(LOCAL_TZ).date()
     for offset in range(days):
         target_date = (today_local - timedelta(days=offset)).isoformat()
-        day_data = wakatime_get(
+        day_data = get_data(
             "durations", params={"date": target_date}, retries=retries
         )
-        if isinstance(day_data, list):
-            durations.extend(day_data)
+        if not isinstance(day_data, list):
+            raise RuntimeError("WakaTime durations: invalid data.")
+        durations.extend(day_data)
     return durations
 
 
@@ -588,11 +526,9 @@ def build_stats_block(
 
     total_time = "n/a"
     daily_avg = "n/a"
-    all_time_total_seconds = 0.0
     if isinstance(wakatime_stats, dict):
         total_time = wakatime_stats.get("human_readable_total") or "n/a"
         daily_avg = wakatime_stats.get("human_readable_daily_average") or "n/a"
-        all_time_total_seconds = _to_float(wakatime_stats.get("total_seconds"), 0.0)
 
     top_lang_name = "n/a"
     top_lang_pct = 0.0
@@ -661,7 +597,7 @@ def build_stats_block(
     else:
         L.append(
             with_right(
-                " WakaTime data unavailable (set WAKATIME_API_KEY).", "Pet is sleeping."
+                " No activity recorded for this period.", "Pet is sleeping."
             )
         )
     L.append("")
@@ -669,10 +605,11 @@ def build_stats_block(
     L.append("")
 
     # Projects (WakaTime)
-    L.append(" Projects")
+    L.append(" Projects (names hidden)")
     if wt_projects:
         proj_right = rotate_pick(PROJECT_RIGHT_NOTES, seed + 67, len(wt_projects))
-        for idx, (proj_name, proj_pct, proj_seconds) in enumerate(wt_projects):
+        for idx, (_, proj_pct, proj_seconds) in enumerate(wt_projects):
+            proj_name = f"Project {idx + 1}"
             time_str = format_category_time(proj_seconds)
             if 0 < proj_pct < 1:
                 pct_str = "<1 %"
@@ -683,7 +620,7 @@ def build_stats_block(
     else:
         L.append(
             with_right(
-                " WakaTime data unavailable (set WAKATIME_API_KEY).", "Pet is sleeping."
+                " No activity recorded for this period.", "Pet is sleeping."
             )
         )
     L.append("")
@@ -691,7 +628,7 @@ def build_stats_block(
     L.append("")
 
     # Time of day (WakaTime durations)
-    L.append(" I Code Most During")
+    L.append(" I Code Most During (last 14 days)")
     L.append("")
     time_right = rotate_pick(TIME_RIGHT_NOTES, seed + 11, 4)
     for slot, rng in [
@@ -702,16 +639,12 @@ def build_stats_block(
     ]:
         seconds_14d = hour_map.get(slot, 0.0)
         pct = seconds_14d / duration_total * 100 if duration_total else 0
-        seconds = (
-            all_time_total_seconds * (pct / 100.0)
-            if all_time_total_seconds > 0
-            else seconds_14d
-        )
+        seconds = seconds_14d
         row = f" {slot:<10} ({rng})   {progress_bar(pct)}   {pct:5.2f} %   | {format_hours(seconds):>7}"
         L.append(with_right(row, time_right.pop(0)))
 
     L.append("")
-    L.append(" I Am Most Productive On")
+    L.append(" I Am Most Productive On (last 365 days)")
     L.append("")
     day_total = sum(day_map.values())
     day_right = rotate_pick(DAY_RIGHT_NOTES, seed + 29, 7)
@@ -746,7 +679,7 @@ def build_stats_block(
     else:
         L.append(
             with_right(
-                " WakaTime data unavailable (set WAKATIME_API_KEY).", "Pet is sleeping."
+                " No activity recorded for this period.", "Pet is sleeping."
             )
         )
     L.append("")
@@ -765,16 +698,17 @@ def build_stats_block(
     else:
         L.append(
             with_right(
-                " WakaTime data unavailable (set WAKATIME_API_KEY).", "Pet is sleeping."
+                " No activity recorded for this period.", "Pet is sleeping."
             )
         )
     L.append("")
 
     # Machines & Devices (WakaTime)
-    L.append(" Machines & Devices")
+    L.append(" Machines & Devices (names hidden)")
     if wt_machines:
         mach_right = rotate_pick(MACHINE_RIGHT_NOTES, seed + 89, len(wt_machines))
-        for idx, (mach_name, mach_pct, mach_seconds) in enumerate(wt_machines):
+        for idx, (_, mach_pct, mach_seconds) in enumerate(wt_machines):
+            mach_name = f"Device {idx + 1}"
             if 0 < mach_pct < 1:
                 pct_str = "<1 %"
             else:
@@ -784,7 +718,7 @@ def build_stats_block(
     else:
         L.append(
             with_right(
-                " WakaTime data unavailable (set WAKATIME_API_KEY).", "Pet is sleeping."
+                " No activity recorded for this period.", "Pet is sleeping."
             )
         )
     L.append("")
@@ -838,7 +772,7 @@ def main():
     print("Fetching WakaTime all-time total...")
     wakatime_all_time = fetch_wakatime_all_time()
 
-    print("Fetching WakaTime summaries for all time...")
+    print("Fetching WakaTime summaries (up to 365 days)...")
     today_local = datetime.now(LOCAL_TZ).date()
     start_of_tracking = datetime(START_YEAR, 1, 1, tzinfo=LOCAL_TZ).date()
     days_since_start = (today_local - start_of_tracking).days + 1
