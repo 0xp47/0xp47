@@ -9,14 +9,12 @@ Instructions:
 """
 
 import os
-import re
 import sys
 import discord
 from discord import app_commands
 import requests
 
 TOKEN = os.environ.get("DISCORD_BOT_TOKEN")
-REPO_URL = "https://raw.githubusercontent.com/0xp47/0xp47/main/README.md"
 PR_PROGRESS_URL = "https://raw.githubusercontent.com/0xp47/0xp47/main/achievements/pull-shark-progress.md"
 
 
@@ -72,25 +70,6 @@ class Client(discord.Client):
                 value="[0xp47.github.io/linktree](https://0xp47.github.io/linktree)",
                 inline=False,
             )
-            await message.channel.send(embed=embed)
-
-        elif command == "stats":
-            data = parse_waka_stats()
-            if not data:
-                await message.channel.send(
-                    "❌ Error: Could not fetch stats from GitHub."
-                )
-                return
-            embed = discord.Embed(
-                title="📊 0xp47's Coding Statistics",
-                color=discord.Color.blue(),
-                url="https://github.com/0xp47/0xp47",
-            )
-            embed.add_field(
-                name="⏱️ Total Coding Time", value=data["waka_time"], inline=False
-            )
-            embed.add_field(name="💻 Top Language", value=data["top_lang"], inline=True)
-            embed.add_field(name="✍️ Top Editor", value=data["top_editor"], inline=True)
             await message.channel.send(embed=embed)
 
         elif command == "achievements":
@@ -199,56 +178,6 @@ class Client(discord.Client):
 
 
 client = Client()
-
-
-def parse_waka_stats():
-    try:
-        res = requests.get(REPO_URL, timeout=10)
-        if res.status_code != 200:
-            return None
-        content = res.text
-
-        # Search for metrics block
-        match = re.search(r"WakaTime \(all time\):\s*([^\n|]+)", content)
-        waka_time = match.group(1).strip() if match else "Unknown"
-
-        top_lang = "Unknown"
-        lang_match = re.search(r"Top Lang\s*:\s*([^\n|]+)", content)
-        if lang_match:
-            top_lang = lang_match.group(1).strip()
-
-        top_editor = "Unknown"
-        editor_match = re.search(r"Top Editor:\s*([^\n|]+)", content)
-        if editor_match:
-            top_editor = editor_match.group(1).strip()
-
-        return {"waka_time": waka_time, "top_lang": top_lang, "top_editor": top_editor}
-    except Exception:
-        return None
-
-
-@client.tree.command(
-    name="stats", description="Displays 0xp47's coding stats from WakaTime"
-)
-async def stats(interaction: discord.Interaction):
-    await interaction.response.defer()
-    data = parse_waka_stats()
-
-    if not data:
-        await interaction.followup.send("❌ Error: Could not fetch stats from GitHub.")
-        return
-
-    embed = discord.Embed(
-        title="📊 0xp47's Coding Statistics",
-        color=discord.Color.blue(),
-        url="https://github.com/0xp47/0xp47",
-    )
-    embed.add_field(name="⏱️ Total Coding Time", value=data["waka_time"], inline=False)
-    embed.add_field(name="💻 Top Language", value=data["top_lang"], inline=True)
-    embed.add_field(name="✍️ Top Editor", value=data["top_editor"], inline=True)
-    embed.set_footer(text="Data fetched from GitHub profile README.")
-
-    await interaction.followup.send(embed=embed)
 
 
 @client.tree.command(

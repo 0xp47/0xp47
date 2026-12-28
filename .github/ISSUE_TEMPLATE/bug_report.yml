@@ -46,7 +46,7 @@ body:
     attributes:
       label: "Expected Behavior"
       description: "What did you expect to happen instead?"
-      placeholder: "The script should complete and push changes successfully..."
+      placeholder: "The script should complete successfully..."
     validations:
       required: false
   - type: checkboxes
@@ -56,5 +56,3 @@ body:
       options:
         - label: "I have checked for existing open issues regarding this bug."
           required: true
-        - label: "I have configured all three action secrets (WakaTime, Discord, GitHub Token)."
-          required: false
